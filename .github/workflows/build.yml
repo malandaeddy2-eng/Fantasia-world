@@ -17,7 +17,9 @@ jobs:
         run: |
           mkdir -p www
           if [ ! -f www/index.html ] && [ -f index.html ]; then mv index.html www/index.html; fi
+          if [ ! -f www/game.html ] && [ -f game.html ]; then mv game.html www/game.html; fi
           test -f www/index.html || { echo "ERREUR : index.html est introuvable (il doit être dans le dossier www)"; exit 1; }
+          test -f www/game.html || { echo "ERREUR : game.html est introuvable (il doit être dans le dossier www)"; exit 1; }
           curl -L -f -o www/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
       - run: npm install
       - run: npx cap add android
@@ -31,6 +33,7 @@ jobs:
         with:
           name: Monde-Ouvert-RPG-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
           
           
           
